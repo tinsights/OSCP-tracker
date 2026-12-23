@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSCP Box Tracker — Lain's List</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-title">
+        <h1>OSCP Box Tracker</h1>
+        <p class="subtitle">
+          Based on <a id="source-lain-link" href="https://docs.google.com/spreadsheets/d/18weuz_Eeynr6sXFQ87Cd5F0slOj9Z6rt/edit?gid=487240997" target="_blank" rel="noopener noreferrer">LainKusanagi's OSCP-like list</a>
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-export" class="btn btn-secondary" title="Download progress as JSON">Export</button>
+        <button type="button" id="btn-import" class="btn btn-secondary" title="Restore progress from JSON">Import</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+    </header>
+
+    <section class="progress-card" aria-label="Overall progress">
+      <div class="progress-top">
+        <span class="progress-label">Overall Progress</span>
+        <span id="progress-summary" class="progress-summary">0 / 0 Done (0%)</span>
+      </div>
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress-seg seg-no-hints" id="seg-no-hints" style="width: 0%"></div>
+        <div class="progress-seg seg-learned" id="seg-learned" style="width: 0%"></div>
+        <div class="progress-seg seg-try-harder" id="seg-try-harder" style="width: 0%"></div>
+        <div class="progress-seg seg-done-other" id="seg-done-other" style="width: 0%"></div>
+      </div>
+      <div class="stat-chips">
+        <button type="button" class="stat-chip" data-status-filter="no_hints">
+          <span class="dot dot-no-hints"></span>
+          No Hints Needed: <strong id="count-no-hints">0</strong>
+        </button>
+        <button type="button" class="stat-chip" data-status-filter="learned">
+          <span class="dot dot-learned"></span>
+          Learned Something: <strong id="count-learned">0</strong>
+        </button>
+        <button type="button" class="stat-chip" data-status-filter="try_harder">
+          <span class="dot dot-try-harder"></span>
+          Try Harder: <strong id="count-try-harder">0</strong>
+        </button>
+        <button type="button" class="stat-chip" data-status-filter="not_done">
+          <span class="dot dot-not-done"></span>
+          Not Started: <strong id="count-not-done">0</strong>
+        </button>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Search and filters">
+      <div class="controls-row">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search box name, tag, or notes..."
+          autocomplete="off"
+        >
+      </div>
+      <div class="filters-row">
+        <details class="multi-select" id="ms-platform" data-default="All Platforms" data-short="Platforms">
+          <summary class="multi-select-summary">All Platforms</summary>
+          <div class="multi-select-menu" id="ms-platform-options"></div>
+        </details>
+
+        <details class="multi-select" id="ms-category" data-default="All OS / Categories" data-short="OS">
+          <summary class="multi-select-summary">All OS / Categories</summary>
+          <div class="multi-select-menu" id="ms-category-options">
+            <label class="multi-option"><input type="checkbox" value="Linux"> <span>Linux</span></label>
+            <label class="multi-option"><input type="checkbox" value="Windows"> <span>Windows</span></label>
+            <label class="multi-option"><input type="checkbox" value="Active Directory"> <span>Active Directory</span></label>
+          </div>
+        </details>
+
+        <details class="multi-select" id="ms-difficulty" data-default="All Difficulties" data-short="Difficulty">
+          <summary class="multi-select-summary">All Difficulties</summary>
+          <div class="multi-select-menu" id="ms-difficulty-options">
+            <label class="multi-option"><input type="checkbox" value="Easy"> <span>Easy</span></label>
+            <label class="multi-option"><input type="checkbox" value="Medium"> <span>Medium</span></label>
+            <label class="multi-option"><input type="checkbox" value="Hard"> <span>Hard</span></label>
+            <label class="multi-option"><input type="checkbox" value="Unranked"> <span>Unranked</span></label>
+          </div>
+        </details>
+
+        <select id="filter-status" aria-label="Filter by status or mastery">
+          <option value="">All Statuses</option>
+          <option value="not_done">Not Done</option>
+          <option value="done">Done</option>
+          <option value="needs_redo">Needs Redo (Try Harder / Learned)</option>
+          <option value="no_hints">No Hints Needed</option>
+          <option value="learned">Learned Something</option>
+          <option value="try_harder">Try Harder</option>
+        </select>
+        <button type="button" id="btn-clear-filters" class="btn btn-ghost" hidden>Clear</button>
+      </div>
+    </section>
+
+    <section id="random-card" class="random-card is-idle" aria-live="polite">
+      <div id="random-idle" class="random-idle-text">
+        Need a box to hack? Roll from your active filters (defaults to <strong>Not Done</strong>).
+      </div>
+      <div id="random-result" class="random-card-main" hidden>
+        <div class="random-kicker" id="random-kicker">Suggested Box</div>
+        <div class="random-title-row">
+          <strong id="random-name" class="random-name"></strong>
+          <span id="random-badges" class="badges"></span>
+        </div>
+        <div id="random-meta" class="random-meta"></div>
+      </div>
+      <div class="random-actions">
+        <a id="random-platform-link" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Platform ↗</a>
+        <button type="button" id="btn-random-details" class="btn btn-secondary" hidden>Details / Notes</button>
+        <button type="button" id="btn-random" class="btn btn-primary">Pick Random Box</button>
+        <button type="button" id="btn-random-close" class="btn btn-ghost" aria-label="Clear suggestion" hidden>✕</button>
+      </div>
+    </section>
+
+    <div class="list-meta">
+      <span id="results-count">Loading boxes...</span>
+    </div>
+
+    <main id="box-list" class="box-list" aria-live="polite"></main>
+
+    <footer class="footer">
+      <span>Progress is saved locally in your browser (<code>localStorage</code>). Use Export to back up.</span>
+      <span id="data-updated"></span>
+    </footer>
+  </div>
+
+  <dialog id="box-modal" class="modal">
+    <form method="dialog" class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">Box Name</h2>
+          <div id="modal-badges" class="badges"></div>
+        </div>
+        <button type="submit" class="btn btn-ghost" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta-row">
+          <span id="modal-platform"></span>
+          <a id="modal-platform-link" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Open Platform ↗</a>
+        </div>
+
+        <div class="modal-tracking-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="modal-done">
+            <span>Completed</span>
+          </label>
+
+          <label class="select-label">
+            <span>Mastery</span>
+            <select id="modal-mastery">
+              <option value="">Not rated</option>
+              <option value="no_hints">No Hints Needed</option>
+              <option value="learned">Learned Something</option>
+              <option value="try_harder">Try Harder</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="modal-notes">
+          <div class="notes-header">
+            <label for="modal-notes">Notes</label>
+            <span id="modal-save-status" class="save-status"></span>
+          </div>
+          <textarea
+            id="modal-notes"
+            rows="8"
+            placeholder="Enumeration findings, foothold vector, privesc takeaways, or why you want to redo this box..."
+          ></textarea>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

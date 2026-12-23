@@ -1,0 +1,1942 @@
+{
+  "generatedAt": "2026-12-23T04:12:22Z",
+  "sources": {
+    "lain": "https://docs.google.com/spreadsheets/d/18weuz_Eeynr6sXFQ87Cd5F0slOj9Z6rt/edit?gid=487240997",
+    "jubba": "https://docs.google.com/spreadsheets/d/13YoNQuY6HC5ot-lZiX2tY9pR5mvwnp3xV6lHs78DlqQ/edit?gid=878934599",
+    "trackerRef": "https://docs.google.com/spreadsheets/d/1rIW2d6zdN_Xjvy-EaMq-4-3CaqGTmn-6wE9CfFJtB9E/edit?gid=0"
+  },
+  "platforms": {
+    "Hack The Box": {
+      "url": "https://app.hackthebox.com/machines"
+    },
+    "Hack Smarter Labs": {
+      "url": "https://www.hacksmarter.org"
+    },
+    "Proving Grounds Practice": {
+      "url": "https://portal.offsec.com/labs/practice"
+    },
+    "Proving Grounds Play": {
+      "url": "https://portal.offsec.com/labs/play"
+    },
+    "VulnLab / HackTheBox": {
+      "url": "https://www.vulnlab.com"
+    },
+    "Hacker Blueprint": {
+      "url": "https://www.hackerblueprint.com"
+    }
+  },
+  "boxes": [
+    {
+      "id": "htb:enigma",
+      "name": "Enigma",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:nibbles",
+      "name": "Nibbles",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:solidstate",
+      "name": "Solidstate",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:poison",
+      "name": "Poison",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:editor",
+      "name": "Editor",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:sunday",
+      "name": "Sunday",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:keeper",
+      "name": "Keeper",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:pilgrimage",
+      "name": "Pilgrimage",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:cozyhosting",
+      "name": "Cozyhosting",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:codify",
+      "name": "Codify",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:tartarsauce",
+      "name": "Tartarsauce",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:jarvis",
+      "name": "Jarvis",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:tabby",
+      "name": "Tabby",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:connected",
+      "name": "Connected",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Unranked",
+      "tag": null
+    },
+    {
+      "id": "htb:mentor",
+      "name": "Mentor",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:devvortex",
+      "name": "Devvortex",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:irked",
+      "name": "Irked",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:popcorn",
+      "name": "Popcorn",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:bashed",
+      "name": "Bashed",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:broker",
+      "name": "Broker",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:silentium",
+      "name": "Silentium",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Unranked",
+      "tag": null
+    },
+    {
+      "id": "htb:networked",
+      "name": "Networked",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:updown",
+      "name": "UpDown",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:swagshop",
+      "name": "Swagshop",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:nineveh",
+      "name": "Nineveh",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:pandora",
+      "name": "Pandora",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:openadmin",
+      "name": "OpenAdmin",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:precious",
+      "name": "Precious",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:busqueda",
+      "name": "Busqueda",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:monitored",
+      "name": "Monitored",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:boardlight",
+      "name": "BoardLight",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:magic",
+      "name": "Magic",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:help",
+      "name": "Help",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:editorial",
+      "name": "Editorial",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:builder",
+      "name": "Builder",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:linkvortex",
+      "name": "Linkvortex",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:underpass",
+      "name": "UnderPass",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:dog",
+      "name": "Dog",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:cctv",
+      "name": "Cctv",
+      "platform": "Hack The Box",
+      "category": "Linux",
+      "difficulty": "Unranked",
+      "tag": null
+    },
+    {
+      "id": "htb:markup",
+      "name": "Markup",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:jerry",
+      "name": "Jerry",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:netmon",
+      "name": "Netmon",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:servmon",
+      "name": "Servmon",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:chatterbox",
+      "name": "Chatterbox",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:jeeves",
+      "name": "Jeeves",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:sniper",
+      "name": "Sniper",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:querier",
+      "name": "Querier",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:giddy",
+      "name": "Giddy",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:bounty",
+      "name": "Bounty",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:artic",
+      "name": "Artic",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:remote",
+      "name": "Remote",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:buff",
+      "name": "Buff",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:love",
+      "name": "Love",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:secnotes",
+      "name": "Secnotes",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:access",
+      "name": "Access",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "htb:mailing",
+      "name": "Mailing",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:heist",
+      "name": "Heist",
+      "platform": "Hack The Box",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:active",
+      "name": "Active",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:forest",
+      "name": "Forest",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:sauna",
+      "name": "Sauna",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "htb:flight",
+      "name": "Flight",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "htb:return",
+      "name": "Return",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:blackfield",
+      "name": "Blackfield",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "htb:cicada",
+      "name": "Cicada",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "htb:thefrizz-harder",
+      "name": "TheFrizz (harder)",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "htb:administrator",
+      "name": "Administrator",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "htb:monteverde",
+      "name": "Monteverde",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "htb:escape",
+      "name": "Escape",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "htb:escapetwo-assumed-breach",
+      "name": "EscapeTwo (Assumed breach)",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "htb:certified-assumed-breach",
+      "name": "Certified (Assumed breach)",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "htb:puppy-harder",
+      "name": "Puppy (harder)",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "htb:timelapse-harder",
+      "name": "Timelapse (harder)",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "htb:signed-assumed-breach",
+      "name": "Signed (Assumed breach)",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "htb:dante",
+      "name": "Dante",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": "ProLabs"
+    },
+    {
+      "id": "htb:zephyr-harder",
+      "name": "Zephyr (harder)",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "ProLabs"
+    },
+    {
+      "id": "htb:epsilon",
+      "name": "Epsilon",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "AWS (Not in exam)"
+    },
+    {
+      "id": "htb:gobox",
+      "name": "Gobox",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "AWS (Not in exam)"
+    },
+    {
+      "id": "htb:bucket",
+      "name": "Bucket",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "AWS (Not in exam)"
+    },
+    {
+      "id": "htb:facts",
+      "name": "Facts",
+      "platform": "Hack The Box",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "AWS (Not in exam)"
+    },
+    {
+      "id": "hack-smarter:banksmarter",
+      "name": "BankSmarter",
+      "platform": "Hack Smarter Labs",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:ascension",
+      "name": "Ascension",
+      "platform": "Hack Smarter Labs",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:talisman",
+      "name": "Talisman",
+      "platform": "Hack Smarter Labs",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:verbose-harder",
+      "name": "Verbose (harder)",
+      "platform": "Hack Smarter Labs",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:exception",
+      "name": "Exception",
+      "platform": "Hack Smarter Labs",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:samurai",
+      "name": "Samurai",
+      "platform": "Hack Smarter Labs",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:dark",
+      "name": "Dark",
+      "platform": "Hack Smarter Labs",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:sysadmins",
+      "name": "SysAdmins",
+      "platform": "Hack Smarter Labs",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:casino-harder",
+      "name": "Casino (harder)",
+      "platform": "Hack Smarter Labs",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:wordplay-oscp-lk",
+      "name": "Wordplay (OSCP-LK)",
+      "platform": "Hack Smarter Labs",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:haystack-oscp-lk",
+      "name": "Haystack (OSCP-LK)",
+      "platform": "Hack Smarter Labs",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:aftermath",
+      "name": "Aftermath",
+      "platform": "Hack Smarter Labs",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:noc-oscp-lk2",
+      "name": "NOC (OSCP-LK2)",
+      "platform": "Hack Smarter Labs",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:slayer",
+      "name": "Slayer",
+      "platform": "Hack Smarter Labs",
+      "category": "Windows",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:new-hire-oscp-lk",
+      "name": "New Hire (OSCP-LK)",
+      "platform": "Hack Smarter Labs",
+      "category": "Windows",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:printer-issue-oscp-lk2",
+      "name": "Printer Issue (OSCP-LK2)",
+      "platform": "Hack Smarter Labs",
+      "category": "Windows",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:induction-oscp-lk2",
+      "name": "Induction (OSCP-LK2)",
+      "platform": "Hack Smarter Labs",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:sharethepain",
+      "name": "ShareThePain",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:sysco",
+      "name": "Sysco",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:stellarcomms",
+      "name": "StellarComms",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:martiniad",
+      "name": "MartiniAD",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "hack-smarter:building-magic",
+      "name": "Building Magic",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "hack-smarter:pivotsmarter-small-network",
+      "name": "PivotSmarter (small network)",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "hack-smarter:forensics-oscp-lk-ad-set",
+      "name": "Forensics (OSCP-LK AD set)",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "hack-smarter:messenger-oscp-lk2-ad-set",
+      "name": "Messenger (OSCP-LK2 AD set)",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "hack-smarter:gearvault",
+      "name": "GearVault",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Range"
+    },
+    {
+      "id": "hack-smarter:odyssey-harder-but-good-practice",
+      "name": "Odyssey (harder but good practice)",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Hard",
+      "tag": "Range"
+    },
+    {
+      "id": "hack-smarter:bitstream-harder-but-good-practice",
+      "name": "BitStream (harder but good practice)",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": "Range"
+    },
+    {
+      "id": "hack-smarter:ctos-harder-but-good-practice",
+      "name": "CTOS (harder but good practice)",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Range"
+    },
+    {
+      "id": "hack-smarter:orion-corp",
+      "name": "Orion Corp",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "hack-smarter:shadowgate",
+      "name": "ShadowGate",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "hack-smarter:shadowgate2-harder",
+      "name": "ShadowGate2 (harder)",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "hack-smarter:welcome-assumed-breach",
+      "name": "Welcome (Assumed breach)",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "hack-smarter:arasaka-assumed-breach",
+      "name": "Arasaka (Assumed breach)",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "hack-smarter:anomaly-harder-range",
+      "name": "Anomaly (harder / range)",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "hack-smarter:lumon-industries-assumed-breach",
+      "name": "Lumon Industries (Assumed breach)",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "hack-smarter:404-bank-harder",
+      "name": "404 bank (Harder)",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "hack-smarter:novacart-harder",
+      "name": "NovaCart (Harder)",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Hard",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "hack-smarter:sns-secrets",
+      "name": "Sns_secrets",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "AWS (Not in exam)"
+    },
+    {
+      "id": "hack-smarter:static",
+      "name": "Static",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "AWS (Not in exam)"
+    },
+    {
+      "id": "hack-smarter:queued",
+      "name": "Queued",
+      "platform": "Hack Smarter Labs",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "AWS (Not in exam)"
+    },
+    {
+      "id": "pg-practice:clamav",
+      "name": "ClamAV",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:pelican",
+      "name": "Pelican",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:payday",
+      "name": "Payday",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:snookums",
+      "name": "Snookums",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:pebbles",
+      "name": "Pebbles",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:nibbles",
+      "name": "Nibbles",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:hetemit",
+      "name": "Hetemit",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:zenphoto",
+      "name": "ZenPhoto",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:nukem",
+      "name": "Nukem",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:cockpit",
+      "name": "Cockpit",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:clue",
+      "name": "Clue",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:extplorer",
+      "name": "Extplorer",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:postfish",
+      "name": "Postfish",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:hawat",
+      "name": "Hawat",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:walla",
+      "name": "Walla",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:pc",
+      "name": "PC",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:apex",
+      "name": "Apex",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:sorcerer",
+      "name": "Sorcerer",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:sybaris",
+      "name": "Sybaris",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:peppo",
+      "name": "Peppo",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:hunit",
+      "name": "Hunit",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:readys",
+      "name": "Readys",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:hawordy",
+      "name": "HAWordy",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:bullybox",
+      "name": "Bullybox",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:marketing",
+      "name": "Marketing",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:exfiltrated",
+      "name": "Exfiltrated",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:fanatastic",
+      "name": "Fanatastic",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:quackerjack",
+      "name": "QuackerJack",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:wombo",
+      "name": "Wombo",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:flu",
+      "name": "Flu",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:roquefort",
+      "name": "Roquefort",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:levram",
+      "name": "Levram",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:mzeeav",
+      "name": "Mzeeav",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:lavita",
+      "name": "LaVita",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:xposedapi",
+      "name": "Xposedapi",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:zipper",
+      "name": "Zipper",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:workaholic",
+      "name": "Workaholic",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Unranked",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:fired",
+      "name": "Fired",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:scrutiny",
+      "name": "Scrutiny",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:spx",
+      "name": "SPX",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:vmdak",
+      "name": "Vmdak",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:mantis",
+      "name": "Mantis",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:bitforge",
+      "name": "BitForge",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:wallpaperhub",
+      "name": "WallpaperHub",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:zab",
+      "name": "Zab",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:spidersociety",
+      "name": "SpiderSociety",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:flink",
+      "name": "Flink",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Unranked",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:devarmor",
+      "name": "DevArmor",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Unranked",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:outdated",
+      "name": "Outdated",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Unranked",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:passport",
+      "name": "Passport",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:filebrowser",
+      "name": "Filebrowser",
+      "platform": "Proving Grounds Practice",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:kevin",
+      "name": "Kevin",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:internal",
+      "name": "Internal",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:algernon",
+      "name": "Algernon",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:jacko",
+      "name": "Jacko",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:craft",
+      "name": "Craft",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:squid",
+      "name": "Squid",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:nickel",
+      "name": "Nickel",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:medjed",
+      "name": "MedJed",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:billyboss",
+      "name": "Billyboss",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:shenzi",
+      "name": "Shenzi",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:authby",
+      "name": "AuthBy",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:slort",
+      "name": "Slort",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:hepet",
+      "name": "Hepet",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:dvr4",
+      "name": "DVR4",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:mice",
+      "name": "Mice",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:monster",
+      "name": "Monster",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:fish",
+      "name": "Fish",
+      "platform": "Proving Grounds Practice",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:access",
+      "name": "Access",
+      "platform": "Proving Grounds Practice",
+      "category": "Active Directory",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:nagoya",
+      "name": "Nagoya",
+      "platform": "Proving Grounds Practice",
+      "category": "Active Directory",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:hokkaido",
+      "name": "Hokkaido",
+      "platform": "Proving Grounds Practice",
+      "category": "Active Directory",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:vault",
+      "name": "Vault",
+      "platform": "Proving Grounds Practice",
+      "category": "Active Directory",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-practice:skillforge-linux",
+      "name": "SkillForge (Linux)",
+      "platform": "Proving Grounds Practice",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Small Network"
+    },
+    {
+      "id": "pg-practice:tux-linux",
+      "name": "Tux (Linux)",
+      "platform": "Proving Grounds Practice",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Small Network"
+    },
+    {
+      "id": "pg-practice:hutch",
+      "name": "Hutch",
+      "platform": "Proving Grounds Practice",
+      "category": "Active Directory",
+      "difficulty": "Hard",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "pg-practice:resourced",
+      "name": "Resourced",
+      "platform": "Proving Grounds Practice",
+      "category": "Active Directory",
+      "difficulty": "Hard",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "pg-practice:pathway",
+      "name": "Pathway",
+      "platform": "Proving Grounds Practice",
+      "category": "Active Directory",
+      "difficulty": "Hard",
+      "tag": "AWS (Not in exam)"
+    },
+    {
+      "id": "pg-practice:bossline",
+      "name": "Bossline",
+      "platform": "Proving Grounds Practice",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "AWS (Not in exam)"
+    },
+    {
+      "id": "vulnlab:sync",
+      "name": "Sync",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:data",
+      "name": "Data",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:build",
+      "name": "Build",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:forgotten",
+      "name": "Forgotten",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:bamboo",
+      "name": "Bamboo",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:escape",
+      "name": "Escape",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Windows",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:job",
+      "name": "Job",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Windows",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:job2",
+      "name": "Job2",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Windows",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:lock",
+      "name": "Lock",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Windows",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:baby",
+      "name": "Baby",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:baby2",
+      "name": "Baby2",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:breach",
+      "name": "Breach",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:sweep",
+      "name": "Sweep",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:sendai",
+      "name": "Sendai",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "vulnlab:trusted",
+      "name": "Trusted",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": "Chain"
+    },
+    {
+      "id": "vulnlab:reflection",
+      "name": "Reflection",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Chain"
+    },
+    {
+      "id": "vulnlab:hybrid",
+      "name": "Hybrid",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Active Directory",
+      "difficulty": "Easy",
+      "tag": "Chain"
+    },
+    {
+      "id": "vulnlab:lustrous",
+      "name": "Lustrous",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Active Directory",
+      "difficulty": "Hard",
+      "tag": "Chain"
+    },
+    {
+      "id": "vulnlab:heron-chain",
+      "name": "Heron (Chain)",
+      "platform": "VulnLab / HackTheBox",
+      "category": "Active Directory",
+      "difficulty": "Medium",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "hacker-blueprint:first-contact-chain-1",
+      "name": "First Contact (Chain 1)",
+      "platform": "Hacker Blueprint",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "hacker-blueprint:stolen-chain-2",
+      "name": "Stolen (Chain 2)",
+      "platform": "Hacker Blueprint",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "hacker-blueprint:bleedwide-chain-3",
+      "name": "BleedWide (Chain 3)",
+      "platform": "Hacker Blueprint",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "hacker-blueprint:inside-job-chain-4",
+      "name": "Inside Job (Chain 4)",
+      "platform": "Hacker Blueprint",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "hacker-blueprint:groupthink-chain-5",
+      "name": "GroupThink (Chain 5)",
+      "platform": "Hacker Blueprint",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "hacker-blueprint:crosslink-chain-7",
+      "name": "Crosslink (Chain 7)",
+      "platform": "Hacker Blueprint",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "hacker-blueprint:replicant-chain-10",
+      "name": "Replicant (Chain 10)",
+      "platform": "Hacker Blueprint",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "hacker-blueprint:cold-storage-chain-11",
+      "name": "Cold Storage (Chain 11)",
+      "platform": "Hacker Blueprint",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Assumed Breach"
+    },
+    {
+      "id": "hacker-blueprint:trustfall-chain-6",
+      "name": "Trustfall (Chain 6)",
+      "platform": "Hacker Blueprint",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "hacker-blueprint:ricochet-chain-8",
+      "name": "Ricochet (Chain 8)",
+      "platform": "Hacker Blueprint",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "hacker-blueprint:bloodhunt-chain-9",
+      "name": "Bloodhunt (Chain 9)",
+      "platform": "Hacker Blueprint",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "hacker-blueprint:delegate-chain-12",
+      "name": "Delegate (Chain 12)",
+      "platform": "Hacker Blueprint",
+      "category": "Active Directory",
+      "difficulty": "Unranked",
+      "tag": "Priv Esc not in scope"
+    },
+    {
+      "id": "pg-play:amaterasu",
+      "name": "Amaterasu",
+      "platform": "Proving Grounds Play",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-play:loly",
+      "name": "Loly",
+      "platform": "Proving Grounds Play",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-play:potato",
+      "name": "Potato",
+      "platform": "Proving Grounds Play",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-play:stapler",
+      "name": "Stapler",
+      "platform": "Proving Grounds Play",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-play:bbscute",
+      "name": "BBScute",
+      "platform": "Proving Grounds Play",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-play:gaara",
+      "name": "Gaara",
+      "platform": "Proving Grounds Play",
+      "category": "Linux",
+      "difficulty": "Easy",
+      "tag": null
+    },
+    {
+      "id": "pg-play:blogger",
+      "name": "Blogger",
+      "platform": "Proving Grounds Play",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-play:funboxeasyenum",
+      "name": "FunboxEasyEnum",
+      "platform": "Proving Grounds Play",
+      "category": "Linux",
+      "difficulty": "Medium",
+      "tag": null
+    },
+    {
+      "id": "pg-play:glasgowsmile",
+      "name": "GlasgowSmile",
+      "platform": "Proving Grounds Play",
+      "category": "Linux",
+      "difficulty": "Hard",
+      "tag": null
+    },
+    {
+      "id": "pg-play:sams",
+      "name": "Sams",
+      "platform": "Proving Grounds Play",
+      "category": "Windows",
+      "difficulty": "Unranked",
+      "tag": null
+    }
+  ]
+}
