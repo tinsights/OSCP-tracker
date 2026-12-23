@@ -21,6 +21,8 @@
   --learned: #388bfd;
   --try-harder: #db6d28;
   --done-other: #8b949e;
+  --obsidian: #a371f7;
+  --obsidian-bg: rgba(163, 113, 247, 0.14);
 
   --radius: 8px;
 }
@@ -40,6 +42,10 @@
 
 * {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -251,6 +257,7 @@ textarea:focus {
 .dot-learned { background: var(--learned); }
 .dot-try-harder { background: var(--try-harder); }
 .dot-not-done { background: var(--border); }
+.dot-obsidian { background: var(--obsidian); }
 
 /* Controls */
 .controls {
@@ -553,6 +560,46 @@ textarea:focus {
   font-weight: 500;
 }
 
+.badge-user-tag {
+  background: rgba(79, 140, 255, 0.14);
+  color: var(--accent);
+  border: 1px solid rgba(79, 140, 255, 0.35);
+  font-family: inherit;
+  font-weight: 500;
+}
+
+button.badge-user-tag {
+  cursor: pointer;
+}
+
+button.badge-user-tag:hover,
+button.badge-user-tag.is-active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.multi-empty {
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  max-width: 220px;
+  white-space: normal;
+}
+
+.tag-option-count {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.notes-tag-tip {
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
 .badge-diff-easy { background: var(--easy-bg); color: var(--easy); }
 .badge-diff-medium { background: var(--medium-bg); color: var(--medium); }
 .badge-diff-hard { background: var(--hard-bg); color: var(--hard); }
@@ -568,7 +615,14 @@ textarea:focus {
 .mastery-select[data-mastery="learned"] { border-color: var(--learned); }
 .mastery-select[data-mastery="try_harder"] { border-color: var(--try-harder); }
 
-.note-btn {
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.note-btn,
+.obsidian-row-btn {
   padding: 4px 8px;
   font-size: 0.8rem;
   color: var(--text-muted);
@@ -577,6 +631,19 @@ textarea:focus {
 .note-btn.has-note {
   color: var(--accent);
   border-color: var(--accent);
+}
+
+.obsidian-row-btn,
+.btn-obsidian {
+  color: var(--obsidian);
+  border-color: rgba(163, 113, 247, 0.4);
+}
+
+.obsidian-row-btn:hover,
+.btn-obsidian:hover {
+  background: var(--obsidian-bg);
+  border-color: var(--obsidian);
+  text-decoration: none;
 }
 
 .empty-state {
@@ -695,6 +762,170 @@ textarea:focus {
   resize: vertical;
   min-height: 140px;
   line-height: 1.5;
+}
+
+.modal-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+/* Obsidian Modal & Section */
+.modal-obsidian-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+#modal-obsidian-unconfigured {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.obsidian-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.obsidian-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.obsidian-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.obsidian-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.obsidian-resolved-path {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.obsidian-fallbacks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.obsidian-override-details {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.obsidian-override-details summary {
+  cursor: pointer;
+  user-select: none;
+}
+
+.obsidian-override-body {
+  margin-top: 6px;
+}
+
+.obsidian-override-body input,
+.obs-field input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+}
+
+.obsidian-override-body input:focus,
+.obs-field input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.obs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.obs-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.obs-help {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.obs-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.chip-btn {
+  background: var(--bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.chip-btn:hover {
+  color: var(--text);
+  border-color: var(--obsidian);
+}
+
+.obs-preview {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.obs-preview code {
+  color: var(--text);
+  word-break: break-all;
+}
+
+.modal-footer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-footer-right {
+  display: flex;
+  gap: 8px;
 }
 
 @media (max-width: 640px) {

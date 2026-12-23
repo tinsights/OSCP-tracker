@@ -1,17 +1,24 @@
 "use strict";
 
 const STORAGE_KEY = "oscp_tracker_v1";
+const OBSIDIAN_STORAGE_KEY = "oscp_tracker_obsidian_v1";
+const DEFAULT_OBSIDIAN_TEMPLATE = "{platform}/{clean_name}";
 
 const state = {
   boxes: [],
   platforms: {},
   generatedAt: "",
-  progress: {}, // { [boxId]: { done: bool, mastery: ""|"no_hints"|"learned"|"try_harder", notes: string } }
+  progress: {}, // { [boxId]: { done: bool, mastery: ""|"no_hints"|"learned"|"try_harder", notes: string, obsidianPath?: string } }
+  obsidian: {
+    vault: "",
+    pathTemplate: DEFAULT_OBSIDIAN_TEMPLATE,
+  },
   filters: {
     search: "",
     platforms: new Set(),
     categories: new Set(),
     difficulties: new Set(),
+    tags: new Set(),
     status: "",
   },
   lastRandomId: null,
@@ -36,6 +43,8 @@ const els = {
   msPlatformOptions: document.getElementById("ms-platform-options"),
   msCategory: document.getElementById("ms-category"),
   msDifficulty: document.getElementById("ms-difficulty"),
+  msTags: document.getElementById("ms-tags"),
+  msTagsOptions: document.getElementById("ms-tags-options"),
   multiSelects: document.querySelectorAll(".multi-select"),
   filterStatus: document.getElementById("filter-status"),
   btnClearFilters: document.getElementById("btn-clear-filters"),
@@ -48,6 +57,7 @@ const els = {
   randomBadges: document.getElementById("random-badges"),
   randomMeta: document.getElementById("random-meta"),
   randomPlatformLink: document.getElementById("random-platform-link"),
+  randomObsidianLink: document.getElementById("random-obsidian-link"),
   btnRandomDetails: document.getElementById("btn-random-details"),
   btnRandom: document.getElementById("btn-random"),
   btnRandomClose: document.getElementById("btn-random-close"),
@@ -56,6 +66,8 @@ const els = {
   boxList: document.getElementById("box-list"),
   dataUpdated: document.getElementById("data-updated"),
 
+  btnObsidian: document.getElementById("btn-obsidian"),
+  obsidianStatusDot: document.getElementById("obsidian-status-dot"),
   btnExport: document.getElementById("btn-export"),
   btnImport: document.getElementById("btn-import"),
   importFile: document.getElementById("import-file"),
@@ -67,8 +79,28 @@ const els = {
   modalPlatformLink: document.getElementById("modal-platform-link"),
   modalDone: document.getElementById("modal-done"),
   modalMastery: document.getElementById("modal-mastery"),
+  modalObsidianUnconfigured: document.getElementById("modal-obsidian-unconfigured"),
+  btnModalConnectObsidian: document.getElementById("btn-modal-connect-obsidian"),
+  modalObsidianConfigured: document.getElementById("modal-obsidian-configured"),
+  modalObsidianResolved: document.getElementById("modal-obsidian-resolved"),
+  modalObsidianOpen: document.getElementById("modal-obsidian-open"),
+  modalObsidianSearch: document.getElementById("modal-obsidian-search"),
+  modalObsidianCreate: document.getElementById("modal-obsidian-create"),
+  modalObsidianOverrideWrap: document.getElementById("modal-obsidian-override-wrap"),
+  modalObsidianPath: document.getElementById("modal-obsidian-path"),
   modalNotes: document.getElementById("modal-notes"),
   modalSaveStatus: document.getElementById("modal-save-status"),
+
+  obsidianModal: document.getElementById("obsidian-modal"),
+  obsSampleUrl: document.getElementById("obs-sample-url"),
+  obsSampleFeedback: document.getElementById("obs-sample-feedback"),
+  obsVault: document.getElementById("obs-vault"),
+  obsTemplate: document.getElementById("obs-template"),
+  obsPreview: document.getElementById("obs-preview"),
+  obsPresetBtns: document.querySelectorAll("[data-obs-preset]"),
+  btnObsDisconnect: document.getElementById("btn-obs-disconnect"),
+  btnObsCancel: document.getElementById("btn-obs-cancel"),
+  btnObsSave: document.getElementById("btn-obs-save"),
 };
 
 function loadProgress() {
@@ -90,14 +122,150 @@ function saveProgress() {
   }
 }
 
+function loadObsidianConfig() {
+  try {
+    const raw = localStorage.getItem(OBSIDIAN_STORAGE_KEY);
+    if (!raw) return { vault: "", pathTemplate: DEFAULT_OBSIDIAN_TEMPLATE };
+    const parsed = JSON.parse(raw);
+    return {
+      vault: typeof parsed?.vault === "string" ? parsed.vault.trim() : "",
+      pathTemplate:
+        typeof parsed?.pathTemplate === "string" && parsed.pathTemplate.trim()
+          ? parsed.pathTemplate.trim()
+          : DEFAULT_OBSIDIAN_TEMPLATE,
+    };
+  } catch {
+    return { vault: "", pathTemplate: DEFAULT_OBSIDIAN_TEMPLATE };
+  }
+}
+
+function saveObsidianConfig() {
+  try {
+    localStorage.setItem(OBSIDIAN_STORAGE_KEY, JSON.stringify(state.obsidian));
+  } catch (err) {
+    console.error("Failed to save Obsidian config:", err);
+  }
+}
+
+function isObsidianConfigured() {
+  return Boolean(state.obsidian.vault && state.obsidian.vault.trim());
+}
+
+function cleanBoxName(name) {
+  let s = String(name || "").trim();
+  while (/\s*\([^)]*\)\s*$/.test(s)) {
+    s = s.replace(/\s*\([^)]*\)\s*$/, "");
+  }
+  return s.replace(/\//g, "-").trim() || String(name || "").replace(/\//g, "-").trim();
+}
+
+function sanitizePathSegment(seg) {
+  return String(seg || "").replace(/\//g, "-").trim();
+}
+
+function resolveVaultFilePath(box, templateOverride, customRelativePath) {
+  if (customRelativePath && customRelativePath.trim()) {
+    return customRelativePath.trim().replace(/^\/+|\/+$/g, "").replace(/\.md$/i, "");
+  }
+  const tpl =
+    (templateOverride !== undefined ? templateOverride : state.obsidian.pathTemplate || "")
+      .trim() || "{clean_name}";
+  const slug = String(box.id || "").split(":")[0] || sanitizePathSegment(box.platform).toLowerCase();
+
+  const resolved = tpl
+    .replace(/\{clean_name\}/g, cleanBoxName(box.name))
+    .replace(/\{name\}/g, sanitizePathSegment(box.name))
+    .replace(/\{platform\}/g, sanitizePathSegment(box.platform))
+    .replace(/\{platform_slug\}/g, sanitizePathSegment(slug))
+    .replace(/\{category\}/g, sanitizePathSegment(box.category));
+
+  return resolved
+    .replace(/\/+/g, "/")
+    .replace(/^\/+|\/+$/g, "")
+    .replace(/\.md$/i, "");
+}
+
+function buildObsidianOpenUri(box, entry) {
+  const custom = (entry?.obsidianPath || "").trim();
+  if (/^obsidian:\/\//i.test(custom)) return custom;
+  if (!isObsidianConfigured()) return "#";
+  const filePath = resolveVaultFilePath(box, undefined, custom);
+  return `obsidian://open?vault=${encodeURIComponent(state.obsidian.vault)}&file=${encodeURIComponent(filePath)}`;
+}
+
+function buildObsidianEnsureUri(box, entry) {
+  // Used on Random Box Suggester & explicit "Create note":
+  // Opens existing note untouched if present, or creates an empty .md file if and only if missing.
+  const custom = (entry?.obsidianPath || "").trim();
+  if (/^obsidian:\/\//i.test(custom)) return custom;
+  if (!isObsidianConfigured()) return "#";
+  const filePath = resolveVaultFilePath(box, undefined, custom);
+  return `obsidian://new?vault=${encodeURIComponent(state.obsidian.vault)}&file=${encodeURIComponent(filePath)}&append=true`;
+}
+
+function buildObsidianSearchUri(box) {
+  if (!isObsidianConfigured()) return "#";
+  const query = cleanBoxName(box.name);
+  return `obsidian://search?vault=${encodeURIComponent(state.obsidian.vault)}&query=${encodeURIComponent(query)}`;
+}
+
+function parseSampleObsidianUrl(raw) {
+  const trimmed = String(raw || "").trim();
+  if (!/^obsidian:\/\//i.test(trimmed)) return null;
+  try {
+    const u = new URL(trimmed);
+    const vault = (u.searchParams.get("vault") || "").trim();
+    const rawFile = (u.searchParams.get("file") || u.searchParams.get("filepath") || "").trim();
+    if (!vault) return null;
+
+    const cleanedFile = rawFile.replace(/^\/+|\/+$/g, "").replace(/\.md$/i, "");
+    if (!cleanedFile) {
+      return { vault, pathTemplate: DEFAULT_OBSIDIAN_TEMPLATE };
+    }
+
+    const parts = cleanedFile.split("/").filter(Boolean);
+    if (parts.length <= 1) {
+      return { vault, pathTemplate: "{clean_name}" };
+    }
+
+    const platformLowers = new Map();
+    for (const pName of Object.keys(state.platforms)) {
+      platformLowers.set(pName.toLowerCase(), "{platform}");
+      platformLowers.set(sanitizePathSegment(pName).toLowerCase(), "{platform}");
+    }
+    platformLowers.set("hackthebox", "{platform}");
+    platformLowers.set("vulnlab", "{platform}");
+
+    const slugSet = new Set(["htb", "pg-practice", "pg-play", "hack-smarter", "vulnlab", "hacker-blueprint"]);
+    const catSet = new Set(["linux", "windows", "active directory"]);
+
+    const dirTokens = parts.slice(0, -1).map((seg) => {
+      const low = seg.toLowerCase().trim();
+      if (slugSet.has(low)) return "{platform_slug}";
+      if (platformLowers.has(low)) return "{platform}";
+      if (catSet.has(low)) return "{category}";
+      return seg;
+    });
+
+    return {
+      vault,
+      pathTemplate: `${dirTokens.join("/")}/{clean_name}`,
+    };
+  } catch {
+    return null;
+  }
+}
+
 function getBoxEntry(boxId) {
-  return state.progress[boxId] || { done: false, mastery: "", notes: "" };
+  return state.progress[boxId] || { done: false, mastery: "", notes: "", obsidianPath: "" };
 }
 
 function updateBoxEntry(boxId, patch) {
   const prev = getBoxEntry(boxId);
   const next = { ...prev, ...patch };
-  if (!next.done && !next.mastery && !next.notes.trim()) {
+  const hasNotes = Boolean(next.notes && next.notes.trim());
+  const hasObsPath = Boolean(next.obsidianPath && next.obsidianPath.trim());
+  if (!next.done && !next.mastery && !hasNotes && !hasObsPath) {
     delete state.progress[boxId];
   } else {
     state.progress[boxId] = next;
@@ -122,13 +290,43 @@ function difficultyClass(diff) {
   }
 }
 
-function badgesHtml(box) {
+const NOTE_TAG_RE = /(?:^|\s)#([a-zA-Z][a-zA-Z0-9_/-]{0,39})/g;
+
+function extractNoteTags(notes) {
+  if (!notes) return [];
+  const seen = new Set();
+  const tags = [];
+  NOTE_TAG_RE.lastIndex = 0;
+  let m;
+  while ((m = NOTE_TAG_RE.exec(notes)) !== null) {
+    const cleaned = m[1].replace(/[/-]+$/, "").toLowerCase();
+    if (cleaned && !seen.has(cleaned)) {
+      seen.add(cleaned);
+      tags.push(cleaned);
+    }
+  }
+  return tags;
+}
+
+function badgesHtml(box, interactiveTags = false) {
   const parts = [
     `<span class="badge badge-cat">${escapeHtml(box.category)}</span>`,
     `<span class="badge ${difficultyClass(box.difficulty)}">${escapeHtml(box.difficulty)}</span>`,
   ];
   if (box.tag) {
     parts.push(`<span class="badge badge-tag">${escapeHtml(box.tag)}</span>`);
+  }
+  const entry = getBoxEntry(box.id);
+  const userTags = extractNoteTags(entry.notes);
+  for (const t of userTags) {
+    if (interactiveTags) {
+      const active = state.filters.tags.has(t);
+      parts.push(
+        `<button type="button" class="badge badge-user-tag ${active ? "is-active" : ""}" data-user-tag="${escapeHtml(t)}" title="Filter by #${escapeHtml(t)}">#${escapeHtml(t)}</button>`
+      );
+    } else {
+      parts.push(`<span class="badge badge-user-tag">#${escapeHtml(t)}</span>`);
+    }
   }
   return parts.join("");
 }
@@ -139,6 +337,11 @@ function matchesFilters(box, filters) {
   if (filters.platforms.size > 0 && !filters.platforms.has(box.platform)) return false;
   if (filters.categories.size > 0 && !filters.categories.has(box.category)) return false;
   if (filters.difficulties.size > 0 && !filters.difficulties.has(box.difficulty)) return false;
+
+  if (filters.tags.size > 0) {
+    const boxTags = extractNoteTags(entry.notes);
+    if (!boxTags.some((t) => filters.tags.has(t))) return false;
+  }
 
   if (filters.status) {
     if (filters.status === "not_done" && entry.done) return false;
@@ -165,8 +368,36 @@ function hasActiveFilters() {
     f.platforms.size > 0 ||
     f.categories.size > 0 ||
     f.difficulties.size > 0 ||
+    f.tags.size > 0 ||
     f.status
   );
+}
+
+function renderTagOptions() {
+  const counts = new Map();
+  for (const box of state.boxes) {
+    const entry = getBoxEntry(box.id);
+    for (const t of extractNoteTags(entry.notes)) {
+      counts.set(t, (counts.get(t) || 0) + 1);
+    }
+  }
+  // Keep any currently checked tags visible even if their count just hit 0 during live editing
+  for (const selected of state.filters.tags) {
+    if (!counts.has(selected)) counts.set(selected, 0);
+  }
+
+  const sortedTags = Array.from(counts.keys()).sort();
+  if (sortedTags.length === 0) {
+    els.msTagsOptions.innerHTML = `<div class="multi-empty">Add <code>#tags</code> in any box's Notes (e.g. <code>#sqli</code>) to filter here.</div>`;
+  } else {
+    els.msTagsOptions.innerHTML = sortedTags
+      .map((t) => {
+        const checked = state.filters.tags.has(t) ? "checked" : "";
+        return `<label class="multi-option"><input type="checkbox" value="${escapeHtml(t)}" ${checked}> <span>#${escapeHtml(t)}</span> <span class="tag-option-count">${counts.get(t)}</span></label>`;
+      })
+      .join("");
+  }
+  updateMultiSelectSummary(els.msTags, state.filters.tags);
 }
 
 function updateMultiSelectSummary(detailsEl, selectedSet) {
@@ -181,7 +412,8 @@ function updateMultiSelectSummary(detailsEl, selectedSet) {
     return;
   }
 
-  const values = Array.from(selectedSet);
+  const prefix = detailsEl === els.msTags ? "#" : "";
+  const values = Array.from(selectedSet).map((v) => `${prefix}${v}`);
   const joined = values.join(", ");
   if (count === 1 || (count === 2 && joined.length <= 24)) {
     summary.textContent = joined;
@@ -265,6 +497,10 @@ function renderList() {
     for (const box of boxes) {
       const entry = getBoxEntry(box.id);
       const hasNote = Boolean(entry.notes && entry.notes.trim());
+      const hasCustomObs = Boolean(entry.obsidianPath && entry.obsidianPath.trim());
+      const showRowObsidian = isObsidianConfigured() && (entry.done || hasCustomObs);
+      const rowObsUri = showRowObsidian ? buildObsidianOpenUri(box, entry) : "";
+
       html.push(`
         <div class="box-row ${entry.done ? "is-done" : ""}" data-box-id="${escapeHtml(box.id)}">
           <input
@@ -275,7 +511,7 @@ function renderList() {
           >
           <div class="box-main">
             <button type="button" class="box-name-btn">${escapeHtml(box.name)}</button>
-            <span class="badges">${badgesHtml(box)}</span>
+            <span class="badges">${badgesHtml(box, true)}</span>
           </div>
           <select class="mastery-select" data-mastery="${escapeHtml(entry.mastery)}" aria-label="Mastery for ${escapeHtml(box.name)}">
             <option value="" ${entry.mastery === "" ? "selected" : ""}>— Mastery —</option>
@@ -283,11 +519,18 @@ function renderList() {
             <option value="learned" ${entry.mastery === "learned" ? "selected" : ""}>Learned Something</option>
             <option value="try_harder" ${entry.mastery === "try_harder" ? "selected" : ""}>Try Harder</option>
           </select>
-          <button
-            type="button"
-            class="btn note-btn ${hasNote ? "has-note" : ""}"
-            title="${hasNote ? "View or edit notes" : "Add notes"}"
-          >${hasNote ? "Notes ●" : "Notes"}</button>
+          <div class="row-actions">
+            ${
+              showRowObsidian
+                ? `<a class="btn obsidian-row-btn" href="${escapeHtml(rowObsUri)}" title="${hasCustomObs ? "Open pinned Obsidian link" : "Open note in Obsidian"}">${hasCustomObs ? "Obsidian ● ↗" : "Obsidian ↗"}</a>`
+                : ""
+            }
+            <button
+              type="button"
+              class="btn note-btn ${hasNote ? "has-note" : ""}"
+              title="${hasNote ? "View or edit notes" : "Add notes"}"
+            >${hasNote ? "Notes ●" : "Notes"}</button>
+          </div>
         </div>
       `);
     }
@@ -298,7 +541,30 @@ function renderList() {
   els.boxList.innerHTML = html.join("");
 }
 
+function renderObsidianStatus() {
+  const configured = isObsidianConfigured();
+  els.obsidianStatusDot.hidden = !configured;
+  els.btnObsidian.title = configured
+    ? `Obsidian connected (${state.obsidian.vault})`
+    : "Configure Obsidian vault integration";
+
+  // Refresh active random card Obsidian button if visible
+  if (state.lastRandomId) {
+    const box = state.boxes.find((b) => b.id === state.lastRandomId);
+    if (box && configured) {
+      els.randomObsidianLink.href = buildObsidianEnsureUri(box, getBoxEntry(box.id));
+      els.randomObsidianLink.hidden = false;
+    } else {
+      els.randomObsidianLink.hidden = true;
+    }
+  } else {
+    els.randomObsidianLink.hidden = true;
+  }
+}
+
 function renderAll() {
+  renderObsidianStatus();
+  renderTagOptions();
   renderProgress();
   renderList();
 }
@@ -309,6 +575,7 @@ function resetRandomCard() {
   els.randomIdle.hidden = false;
   els.randomResult.hidden = true;
   els.randomPlatformLink.hidden = true;
+  els.randomObsidianLink.hidden = true;
   els.btnRandomDetails.hidden = true;
   els.btnRandomClose.hidden = true;
   els.btnRandom.textContent = "Pick Random Box";
@@ -343,6 +610,7 @@ function pickRandomBox() {
     els.randomBadges.innerHTML = "";
     els.randomMeta.textContent = "";
     els.randomPlatformLink.hidden = true;
+    els.randomObsidianLink.hidden = true;
     els.btnRandomDetails.hidden = true;
     state.lastRandomId = null;
     return;
@@ -363,7 +631,42 @@ function pickRandomBox() {
   els.randomMeta.textContent = chosen.platform;
   els.randomPlatformLink.href = platformUrl;
   els.randomPlatformLink.hidden = false;
+  if (isObsidianConfigured()) {
+    els.randomObsidianLink.href = buildObsidianEnsureUri(chosen, getBoxEntry(chosen.id));
+    els.randomObsidianLink.hidden = false;
+  } else {
+    els.randomObsidianLink.hidden = true;
+  }
   els.btnRandomDetails.hidden = false;
+}
+
+function refreshModalObsidianSection(box) {
+  const entry = getBoxEntry(box.id);
+  const configured = isObsidianConfigured();
+  const custom = (entry.obsidianPath || "").trim();
+  const hasFullObsUrl = /^obsidian:\/\//i.test(custom);
+
+  if (!configured && !hasFullObsUrl) {
+    els.modalObsidianUnconfigured.hidden = false;
+    els.modalObsidianConfigured.hidden = true;
+    return;
+  }
+
+  els.modalObsidianUnconfigured.hidden = true;
+  els.modalObsidianConfigured.hidden = false;
+
+  if (hasFullObsUrl) {
+    els.modalObsidianResolved.textContent = "Custom Obsidian URL pinned";
+  } else {
+    const relPath = resolveVaultFilePath(box, undefined, custom);
+    els.modalObsidianResolved.textContent = `${state.obsidian.vault} / ${relPath}.md`;
+  }
+
+  els.modalObsidianOpen.href = buildObsidianOpenUri(box, entry);
+  els.modalObsidianSearch.href = buildObsidianSearchUri(box);
+  els.modalObsidianCreate.href = buildObsidianEnsureUri(box, entry);
+  els.modalObsidianSearch.hidden = !configured;
+  els.modalObsidianCreate.hidden = !configured;
 }
 
 function openModal(boxId, focusNotes = false) {
@@ -380,19 +683,62 @@ function openModal(boxId, focusNotes = false) {
   els.modalPlatformLink.href = platformUrl;
   els.modalDone.checked = Boolean(entry.done);
   els.modalMastery.value = entry.mastery || "";
+  els.modalObsidianPath.value = entry.obsidianPath || "";
+  els.modalObsidianOverrideWrap.open = Boolean(entry.obsidianPath && entry.obsidianPath.trim());
   els.modalNotes.value = entry.notes || "";
   els.modalSaveStatus.textContent = "";
 
-  els.modal.showModal();
+  refreshModalObsidianSection(box);
+
+  if (!els.modal.open) {
+    els.modal.showModal();
+  }
   if (focusNotes) {
     els.modalNotes.focus();
   }
+}
+
+function updateObsidianPreview() {
+  const vault = els.obsVault.value.trim() || "<VaultName>";
+  const tpl = els.obsTemplate.value.trim() || "{clean_name}";
+
+  const sampleHtb = { id: "htb:nibbles", name: "Nibbles", platform: "Hack The Box", category: "Linux" };
+  const samplePg = { id: "pg-practice:nibbles", name: "Nibbles", platform: "Proving Grounds Practice", category: "Linux" };
+  const sampleAnnotated = { id: "hack-smarter:verbose-harder", name: "Verbose (harder)", platform: "Hack Smarter Labs", category: "Linux" };
+
+  const p1 = resolveVaultFilePath(sampleHtb, tpl);
+  const p2 = resolveVaultFilePath(samplePg, tpl);
+  const p3 = resolveVaultFilePath(sampleAnnotated, tpl);
+  const collisionNote =
+    p1 === p2
+      ? `<div>Note: Same-named boxes across platforms resolve to <code>${escapeHtml(p1)}.md</code> (Obsidian opens shortest match). Add <code>{platform}/</code> to separate them.</div>`
+      : "";
+
+  els.obsPreview.innerHTML = `
+    <div><strong>Live preview</strong> (Vault: <code>${escapeHtml(vault)}</code>)</div>
+    <div>HTB Nibbles → <code>${escapeHtml(p1)}.md</code></div>
+    <div>PG Nibbles → <code>${escapeHtml(p2)}.md</code></div>
+    <div>Verbose (harder) → <code>${escapeHtml(p3)}.md</code></div>
+    ${collisionNote}
+  `;
+}
+
+function openObsidianModal() {
+  els.obsSampleUrl.value = "";
+  els.obsSampleFeedback.textContent = "";
+  els.obsVault.value = state.obsidian.vault || "";
+  els.obsTemplate.value = state.obsidian.pathTemplate || DEFAULT_OBSIDIAN_TEMPLATE;
+  els.btnObsDisconnect.hidden = !isObsidianConfigured();
+  updateObsidianPreview();
+  els.obsidianModal.showModal();
+  els.obsVault.focus();
 }
 
 function exportProgress() {
   const payload = {
     version: 1,
     exportedAt: new Date().toISOString(),
+    obsidian: state.obsidian,
     progress: state.progress,
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -415,6 +761,16 @@ function importProgress(file) {
       }
       state.progress = incoming;
       saveProgress();
+      if (parsed.obsidian && typeof parsed.obsidian === "object") {
+        state.obsidian = {
+          vault: typeof parsed.obsidian.vault === "string" ? parsed.obsidian.vault.trim() : "",
+          pathTemplate:
+            typeof parsed.obsidian.pathTemplate === "string" && parsed.obsidian.pathTemplate.trim()
+              ? parsed.obsidian.pathTemplate.trim()
+              : DEFAULT_OBSIDIAN_TEMPLATE,
+        };
+        saveObsidianConfig();
+      }
       renderAll();
       alert("Progress imported successfully.");
     } catch (err) {
@@ -454,6 +810,7 @@ function bindEvents() {
   bindMultiSelect(els.msPlatform, state.filters.platforms);
   bindMultiSelect(els.msCategory, state.filters.categories);
   bindMultiSelect(els.msDifficulty, state.filters.difficulties);
+  bindMultiSelect(els.msTags, state.filters.tags);
 
   // Close open multi-select menus on outside click or Escape
   document.addEventListener("click", (e) => {
@@ -478,6 +835,7 @@ function bindEvents() {
     state.filters.platforms.clear();
     state.filters.categories.clear();
     state.filters.difficulties.clear();
+    state.filters.tags.clear();
     state.filters.status = "";
 
     els.searchInput.value = "";
@@ -491,6 +849,7 @@ function bindEvents() {
     updateMultiSelectSummary(els.msPlatform, state.filters.platforms);
     updateMultiSelectSummary(els.msCategory, state.filters.categories);
     updateMultiSelectSummary(els.msDifficulty, state.filters.difficulties);
+    renderTagOptions();
     renderAll();
   });
 
@@ -527,6 +886,19 @@ function bindEvents() {
   });
 
   els.boxList.addEventListener("click", (e) => {
+    const tagBtn = e.target.closest("[data-user-tag]");
+    if (tagBtn) {
+      const t = tagBtn.dataset.userTag;
+      if (state.filters.tags.has(t)) {
+        state.filters.tags.delete(t);
+      } else {
+        state.filters.tags.add(t);
+      }
+      renderTagOptions();
+      renderList();
+      return;
+    }
+
     const row = e.target.closest(".box-row");
     if (!row) return;
     const boxId = row.dataset.boxId;
@@ -559,12 +931,102 @@ function bindEvents() {
     if (!state.activeModalId) return;
     updateBoxEntry(state.activeModalId, { notes: els.modalNotes.value });
     els.modalSaveStatus.textContent = "Saved";
+    const box = state.boxes.find((b) => b.id === state.activeModalId);
+    if (box) els.modalBadges.innerHTML = badgesHtml(box);
+    renderTagOptions();
     renderList();
+  });
+
+  els.modalObsidianPath.addEventListener("input", () => {
+    if (!state.activeModalId) return;
+    const box = state.boxes.find((b) => b.id === state.activeModalId);
+    updateBoxEntry(state.activeModalId, { obsidianPath: els.modalObsidianPath.value.trim() });
+    if (box) refreshModalObsidianSection(box);
+    renderAll();
+  });
+
+  els.btnModalConnectObsidian.addEventListener("click", () => {
+    openObsidianModal();
   });
 
   // Close modal when clicking backdrop
   els.modal.addEventListener("click", (e) => {
     if (e.target === els.modal) els.modal.close();
+  });
+
+  // Obsidian Setup Modal events
+  els.btnObsidian.addEventListener("click", openObsidianModal);
+
+  [els.randomObsidianLink, els.modalObsidianOpen, els.modalObsidianSearch, els.modalObsidianCreate].forEach((linkEl) => {
+    linkEl.addEventListener("click", (e) => {
+      const href = linkEl.getAttribute("href") || "";
+      if (!href.startsWith("obsidian://")) {
+        e.preventDefault();
+        openObsidianModal();
+      }
+    });
+  });
+
+  els.obsSampleUrl.addEventListener("input", () => {
+    const parsed = parseSampleObsidianUrl(els.obsSampleUrl.value);
+    if (parsed) {
+      els.obsVault.value = parsed.vault;
+      els.obsTemplate.value = parsed.pathTemplate;
+      els.obsSampleFeedback.textContent = `Detected vault "${parsed.vault}" and pattern "${parsed.pathTemplate}".`;
+      updateObsidianPreview();
+    } else if (els.obsSampleUrl.value.trim()) {
+      els.obsSampleFeedback.textContent = "Paste a valid obsidian://open?vault=...&file=... URL.";
+    } else {
+      els.obsSampleFeedback.textContent = "";
+    }
+  });
+
+  els.obsVault.addEventListener("input", updateObsidianPreview);
+  els.obsTemplate.addEventListener("input", updateObsidianPreview);
+
+  els.obsPresetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      els.obsTemplate.value = btn.dataset.obsPreset || DEFAULT_OBSIDIAN_TEMPLATE;
+      updateObsidianPreview();
+    });
+  });
+
+  els.btnObsSave.addEventListener("click", () => {
+    const vault = els.obsVault.value.trim();
+    if (!vault) {
+      els.obsVault.focus();
+      return;
+    }
+    state.obsidian = {
+      vault,
+      pathTemplate: els.obsTemplate.value.trim() || DEFAULT_OBSIDIAN_TEMPLATE,
+    };
+    saveObsidianConfig();
+    els.obsidianModal.close();
+    if (els.modal.open && state.activeModalId) {
+      const box = state.boxes.find((b) => b.id === state.activeModalId);
+      if (box) refreshModalObsidianSection(box);
+    }
+    renderAll();
+  });
+
+  els.btnObsDisconnect.addEventListener("click", () => {
+    state.obsidian = { vault: "", pathTemplate: DEFAULT_OBSIDIAN_TEMPLATE };
+    saveObsidianConfig();
+    els.obsidianModal.close();
+    if (els.modal.open && state.activeModalId) {
+      const box = state.boxes.find((b) => b.id === state.activeModalId);
+      if (box) refreshModalObsidianSection(box);
+    }
+    renderAll();
+  });
+
+  els.btnObsCancel.addEventListener("click", () => {
+    els.obsidianModal.close();
+  });
+
+  els.obsidianModal.addEventListener("click", (e) => {
+    if (e.target === els.obsidianModal) els.obsidianModal.close();
   });
 
   // Export / Import
@@ -579,6 +1041,7 @@ function bindEvents() {
 
 async function init() {
   state.progress = loadProgress();
+  state.obsidian = loadObsidianConfig();
   bindEvents();
 
   try {

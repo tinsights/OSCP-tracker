@@ -6,9 +6,9 @@ An extremely simple, zero-build static web app to track OSCP preparation using *
 
 - **Persistent Box Tracking**: Track completed boxes and mastery level (`No Hints Needed`, `Learned Something`, `Try Harder`) in browser `localStorage`, with an overall segmented progress bar.
 - **Search, Multi-Select Filters & Box Details**: Instant search across box names, platforms, tags, and notes; multi-select checkbox filters for Platform, OS/Category, and Difficulty; direct links to each platform portal.
-- **Simple Notes**: Per-box notes modal with automatic saving.
+- **Simple Notes, `#tags` & Obsidian Integration**: Per-box in-app notes with auto-save that automatically extract `#tags` (e.g. `#sqli`, `#suid`, `#ad/kerberos`) into clickable row pills and a multi-select **Tags** filter, plus optional `obsidian://` vault linking (paste any existing Obsidian URL to auto-detect vault & folder pattern, open completed box notes in one click without cluttering undone rows, create-if-missing directly from the Random Box Suggester, and Open → Search → Create fallbacks + per-box URL overrides in Box Details).
 - **Random Box Suggester**: Single in-place randomizer bar respecting your active multi-select filters (e.g. *Windows or Linux* across *PG Play, PG Practice, or HTB* — defaults to *Not Done*, or set Status to *Needs Redo* to revisit boxes where you used hints).
-- **Backup & Restore**: Export and import your progress as JSON.
+- **Backup & Restore**: Export and import your progress (and Obsidian settings) as JSON.
 
 ## Run Locally
 
